@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "Oh My Tabs",
+  "version": "1.0.0",
+  "description": "Automatically groups tabs by domain and collapses them to free up tab-strip space, with a taskbar-style side panel for previews and quick actions.",
+  "minimum_chrome_version": "114",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "storage",
+    "sidePanel",
+    "search",
+    "bookmarks",
+    "favicon",
+    "scripting",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Oh My Tabs",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "options_page": "options/options.html",
+  "web_accessible_resources": [
+    {
+      "resources": ["overlay/overlay-frame.html", "overlay/overlay-frame.js", "overlay/overlay-frame.css"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "commands": {
+    "focus-search": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+F"
+      },
+      "description": "Open the Oh My Tabs quick-search overlay on the current page"
+    },
+    "open-side-panel": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+S"
+      },
+      "description": "Open the Oh My Tabs side panel"
+    }
+  }
+}

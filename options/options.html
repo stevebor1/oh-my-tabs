@@ -1,0 +1,248 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Oh My Tabs — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <h1>Oh My Tabs — Settings</h1>
+
+  <section id="shortcuts-info">
+    <h2>Keyboard shortcuts</h2>
+    <ul id="shortcuts-list"></ul>
+    <p class="hint">
+      Customize these at
+      <code>chrome://extensions/shortcuts</code> (or
+      <code>edge://extensions/shortcuts</code> in Edge). Chrome/Edge leaves a
+      shortcut unassigned rather than erroring if it conflicts with
+      something else — check there if one doesn't seem to work.
+    </p>
+  </section>
+
+  <input type="text" id="settings-search" placeholder="Filter settings..." autocomplete="off" />
+
+  <div id="pill-filter">
+    <button type="button" class="pill-filter-btn browser" data-scope="browser">Browser</button>
+    <button type="button" class="pill-filter-btn panel" data-scope="panel">Side panel</button>
+    <button type="button" class="pill-filter-btn overlay" data-scope="overlay">Overlay</button>
+  </div>
+
+  <div id="settings-list">
+    <div class="bucket" data-bucket="general">
+      <p class="bucket-title">General — grouping mode &amp; rules</p>
+
+      <div class="setting-block">
+        <h2><span class="scope-tag browser" data-scope="browser">Browser</span><span class="scope-tag panel" data-scope="panel">Side panel</span>Where grouping happens</h2>
+        <label class="row">
+          <input type="radio" name="nativeGrouping" value="true" id="grouping-native" />
+          In the browser (recommended) — real tab groups, collapsed in the tab strip
+        </label>
+        <label class="row">
+          <input type="radio" name="nativeGrouping" value="false" id="grouping-virtual" />
+          Panel only — tabs stay untouched in the browser; only this side panel shows domain groups
+        </label>
+        <p class="hint">
+          Chrome collapses native tab groups down to a colored pill, but all those
+          pills end up clustered together wherever the group's tabs first were —
+          not necessarily useful. Panel-only mode skips the browser's tab groups
+          entirely and does all the grouping/collapsing here instead. Either way,
+          the same grouping rules below decide what counts as a group.
+        </p>
+      </div>
+
+      <div class="setting-block">
+        <h2><span class="scope-tag browser" data-scope="browser">Browser</span><span class="scope-tag panel" data-scope="panel">Side panel</span>Grouping rules</h2>
+        <label class="row">
+          <input type="checkbox" id="considerSubdomains" />
+          Treat subdomains as separate groups (e.g. mail.example.com ≠ example.com)
+        </label>
+        <label class="row">
+          Minimum tabs before grouping a domain
+          <input type="number" id="minTabsToGroup" min="1" max="20" />
+        </label>
+        <p class="hint">One domain per line — these are never auto-grouped.</p>
+        <textarea id="excludedDomains" rows="6" placeholder="example.com&#10;mail.google.com"></textarea>
+      </div>
+    </div>
+
+    <div class="bucket" data-bucket="shared">
+      <p class="bucket-title">Shared — side panel &amp; overlay</p>
+
+      <div class="setting-block">
+        <h2><span class="scope-tag panel" data-scope="panel">Side panel</span><span class="scope-tag overlay" data-scope="overlay">Overlay</span>Tab rows</h2>
+        <label class="row">
+          <input type="checkbox" id="showTabDomain" />
+          Show the domain under each tab's title
+        </label>
+        <p class="hint">
+          Helps when a page title alone doesn't say what site it's from — also
+          useful inside a side panel group when subdomains are combined (e.g.
+          mail.example.com and docs.example.com both under "example.com").
+        </p>
+      </div>
+
+      <div class="setting-block">
+        <h2><span class="scope-tag panel" data-scope="panel">Side panel</span><span class="scope-tag overlay" data-scope="overlay">Overlay</span>Sorting</h2>
+        <label class="row">
+          <input type="checkbox" id="sortByRecency" />
+          Sort groups and tabs by most recently used, not just currently active
+        </label>
+        <p class="hint">
+          Requires Chrome/Edge 121+. Ranks by each tab's last-focused time, so the
+          group and tab you actually used most recently rise to the top — falls
+          back to native order on older browsers.
+        </p>
+      </div>
+
+      <div class="setting-block">
+        <h2><span class="scope-tag panel" data-scope="panel">Side panel</span><span class="scope-tag overlay" data-scope="overlay">Overlay</span>Bookmarks</h2>
+        <label class="row">
+          <input type="checkbox" id="showBookmarks" />
+          Include matching bookmarks when searching
+        </label>
+        <p class="hint">
+          Bookmarks never show up on their own — only while there's a search
+          query, in their own "Bookmarks" section below any matching tabs.
+          Clicking one switches to it if it's already open in a tab, otherwise
+          opens it in a new tab. In the side panel, Enter with no open-tab
+          matches opens the top bookmark match before falling back to a
+          URL/search.
+        </p>
+      </div>
+    </div>
+
+    <div class="bucket" data-bucket="individual">
+      <p class="bucket-title">Individual — single surface</p>
+
+      <div class="setting-block">
+        <h2><span class="scope-tag browser" data-scope="browser">Browser</span>Tab strip behavior</h2>
+        <label class="row">
+          <input type="checkbox" id="autoCollapse" />
+          Auto-collapse groups that don't contain the active tab
+        </label>
+        <p class="hint">
+          Only takes effect when grouping happens in the browser (see above) —
+          panel-only mode has no real tab groups to collapse.
+        </p>
+      </div>
+
+      <div class="setting-block">
+        <h2><span class="scope-tag panel" data-scope="panel">Side panel</span>Group row display (like Windows taskbar combine modes)</h2>
+        <label class="row">
+          <input type="radio" name="displayMode" value="icon-domain" id="mode-icon-domain" />
+          Icon + domain (recommended)
+        </label>
+        <label class="row">
+          <input type="radio" name="displayMode" value="icon" id="mode-icon" />
+          Icon only
+        </label>
+        <label class="row">
+          <input type="radio" name="displayMode" value="domain" id="mode-domain" />
+          Domain only
+        </label>
+        <p class="hint">
+          The overlay has no domain-grouped rows to display — it's always a flat
+          tab list — so this only affects the side panel.
+        </p>
+      </div>
+
+      <div class="setting-block">
+        <h2><span class="scope-tag panel" data-scope="panel">Side panel</span>Panel behavior</h2>
+        <label class="row">
+          <input type="checkbox" id="autoCloseOnAction" />
+          Close the panel after switching to a tab, opening a bookmark, or opening a URL/search
+        </label>
+        <p class="hint">
+          Only applies to actions that take you somewhere — expanding a group,
+          muting, or closing tabs from the panel never closes it. Pressing
+          <strong>Esc</strong> in the search box always closes the panel,
+          regardless of this setting. (The overlay always closes after any such
+          action — it's meant to be a quick in-and-out, so it has no equivalent
+          setting.)
+        </p>
+      </div>
+
+      <div class="setting-block">
+        <h2><span class="scope-tag overlay" data-scope="overlay">Overlay</span>Search providers</h2>
+        <p class="hint">
+          Every enabled provider below shows up as its own chip below the
+          overlay's search box; <strong>Tab</strong>/<strong>Shift+Tab</strong>
+          cycle which chip Enter will run, or click any chip to run it
+          immediately. The URL template can use <code>{query}</code> (the typed
+          text, URL-encoded) and <code>{match}</code> (the match pattern's first
+          capture group, or the whole match if it has none). When a match
+          pattern is given and it fires on what you type, that provider is
+          ranked first as the suggested action — a few prepackaged rows are
+          included below (disabled by default) as examples; edit, reorder, or
+          remove them like any row you add yourself.
+        </p>
+        <div class="providers-table" id="providers-table">
+          <div class="providers-head">
+            <span></span>
+            <span>Name</span>
+            <span>URL template</span>
+            <span>Match pattern</span>
+            <span></span>
+          </div>
+          <div id="providers-rows"></div>
+        </div>
+        <div class="add-provider-control">
+          <button type="button" id="add-provider-btn">+ Add provider</button>
+          <button
+            type="button"
+            id="add-known-provider-btn"
+            aria-haspopup="true"
+            aria-expanded="false"
+            title="Add from known providers"
+          >▾</button>
+          <div class="known-providers-menu" id="known-providers-menu" hidden></div>
+        </div>
+
+        <p class="hint">
+          <strong>Default action</strong> — what a query falls back to when it's
+          not a URL and no provider's pattern claims it:
+        </p>
+        <select id="defaultProvider"></select>
+      </div>
+
+      <div class="setting-block">
+        <h2><span class="scope-tag overlay" data-scope="overlay">Overlay</span>Avoid duplicate tabs</h2>
+        <label class="row">
+          <input type="checkbox" id="shiftEnterMatchExisting" />
+          When Shift+Enter (or an action chip) opens a URL that matches an already-open tab, switch to it instead of opening a duplicate
+        </label>
+        <label class="row">
+          <input type="radio" name="shiftEnterMatchLevel" value="domain" id="match-domain" />
+          Domain only (e.g. any github.com tab counts as a match)
+        </label>
+        <label class="row">
+          <input type="radio" name="shiftEnterMatchLevel" value="path" id="match-path" />
+          Domain + path (recommended) — ignores query params/fragment
+        </label>
+        <label class="row">
+          <input type="radio" name="shiftEnterMatchLevel" value="full" id="match-full" />
+          Domain + path + query params (fragment still ignored)
+        </label>
+        <p class="hint">
+          Only applies to Shift+Enter / an action chip in the overlay when the
+          typed text is itself a URL — those exist specifically to force-open
+          it, bypassing the auto-selected list match. The side panel has no
+          Shift+Enter equivalent. This only prevents a duplicate when the
+          exact same page (per the level above) is already open in some tab.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <p class="no-results" id="no-results">No settings match your filters.</p>
+
+  <p id="status" class="hint"></p>
+
+  <p class="hint" id="support-link">
+    Find this useful? <a href="https://www.buymeacoffee.com/stevebor1" target="_blank" rel="noopener">Buy me a coffee</a>.
+  </p>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

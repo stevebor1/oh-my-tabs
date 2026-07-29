@@ -1,0 +1,12 @@
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Packaging output, if you zip/pack the extension into this folder
+*.zip
+*.crx
+*.pem

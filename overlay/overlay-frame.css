@@ -1,0 +1,139 @@
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font: 14px/1.4 -apple-system, "Segoe UI", system-ui, sans-serif;
+  background: #fff;
+  color: #1f1f1f;
+}
+@media (prefers-color-scheme: dark) {
+  body { background: #2a2a2a; color: #f0f0f0; }
+}
+
+.input-row {
+  position: relative;
+  flex: none;
+}
+
+input {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 16px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+}
+
+/* One chip per ranked action (matched search providers, then the built-in
+   URL/search fallback, then any unmatched providers) — Tab/Shift+Tab cycles
+   which chip is "selected", a click on any chip runs it immediately. */
+.actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+}
+.actions-row[hidden] { display: none; }
+
+.action-chip {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 220px;
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  color: #888;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.action-chip svg { width: 11px; height: 11px; flex: none; }
+.action-chip:hover { background: rgba(128, 128, 128, 0.15); color: inherit; }
+.action-chip.selected {
+  background: rgba(66, 133, 244, 0.18);
+  border-color: rgba(66, 133, 244, 0.5);
+  color: inherit;
+}
+
+/* Fixed max-height (not vh-based) so the iframe's own height — which we
+   drive from measured content — stays bounded without a circular
+   dependency on the iframe's own size. */
+.results {
+  flex: none;
+  overflow-y: auto;
+  max-height: 420px;
+  padding: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(128, 128, 128, 0.5) transparent;
+}
+.results::-webkit-scrollbar { width: 8px; }
+.results::-webkit-scrollbar-track { background: transparent; }
+.results::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.4);
+  border-radius: 4px;
+}
+.results::-webkit-scrollbar-thumb:hover { background: rgba(128, 128, 128, 0.6); }
+
+.section-label {
+  font-size: 11px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 8px 8px 2px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.row.selected { background: rgba(66, 133, 244, 0.18); }
+
+.hotkey {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: #888;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  border-radius: 4px;
+}
+
+.favicon { width: 16px; height: 16px; border-radius: 3px; flex: none; }
+.text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.domain {
+  font-size: 11px;
+  color: #888;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.close-x {
+  all: unset;
+  cursor: pointer;
+  color: #888;
+  padding: 3px 6px;
+  border-radius: 4px;
+  flex: none;
+}
+.close-x:hover { background: rgba(128, 128, 128, 0.25); }
+
+.empty { padding: 16px; text-align: center; color: #888; }
